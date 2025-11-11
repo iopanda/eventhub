@@ -1,0 +1,7 @@
+there's a docker-compose.yaml file in current folder. I need you to setup for below containers: 
+1. in folder `connectors`, `agents`, `processors`, there're several sub-folders, and each folder is has a dockerfile. so I need you to go through the folder and put each dockerfile into the docker-compose. the container name should be follow the rule `${type}-${name}`. for example, if it under the agent, and the subfolder named 'default', then the container name should be 'agent-default'.
+2. i need a kafka to receive events which be collected by the collectors. please create a default topic 'event.default'; please export the suitable ports to host because I want to use some tool to monitor the topic.
+3. i need a mongodb to save the parsed event based on time series, you need to mount the data volume into folder `.volumes/mongodb`, you can create the folder if you didn't find it.
+4. i need a neo4j to save the relationships of the document, so please create a neo4j container also. you need to mount the data volume into folder `.volumes/neo4j`, you can create the folder if you didn't find it.
+5. when the docker-compose started, i would like to build all of the docker images for all of the connectors, agents and processors
+i'd like you to create a script to scan the folder, and generate the docker-compose.yaml in current folder, because i will add more agents/connectors/processors in future, so that the docker-compose file need to be maintain automatically.
